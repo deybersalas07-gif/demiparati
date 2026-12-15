@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Para ti, con todo mi cariño</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* ===== 1. TOKENS (paleta, escalas, bordes, sombras) ===== */
+/* ===== 1. TOKENS ===== */
 :root{
   --accent:#A78BFA; --accent-light:#3B2F66; --accent-dark:#7C3AED;
   --neighbor:#E9B8FF; --sage:#B8E3C0;
@@ -20,7 +20,6 @@
   --ease:cubic-bezier(.22,.61,.36,1);
   box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
 }
-/* Siempre la paleta clara original, sin modo oscuro automático */
 :root{color-scheme:dark}
 html{height:100%;scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
 *,*::before,*::after{box-sizing:border-box}
@@ -32,8 +31,10 @@ p{margin:0}
 /* ===== 2. COMPONENTES BASE ===== */
 section{padding:var(--s9) var(--s5);position:relative}
 .wrap{max-width:720px;margin:0 auto}
+.wrap.wide{max-width:980px}
 .eyebrow{font-size:var(--fs-xs);letter-spacing:.2em;text-transform:uppercase;color:var(--accent-ink);font-weight:600;margin-bottom:var(--s3)}
 h2{font-size:var(--fs-2xl);margin-bottom:var(--s7)}
+.lead{color:var(--text-2);margin:calc(-1 * var(--s5)) 0 var(--s7)}
 .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:var(--s6)}
 .btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:var(--s2);cursor:pointer;
   font:600 var(--fs-m)/1 "Manrope",sans-serif;padding:var(--s4) var(--s6);border-radius:var(--radius);
@@ -50,7 +51,7 @@ h2{font-size:var(--fs-2xl);margin-bottom:var(--s7)}
   background:linear-gradient(135deg,var(--accent-light),var(--bg-2));color:var(--accent-ink)}
 .photo img,.photo video{width:100%;height:100%;object-fit:cover;display:block}
 
-/* ===== 3. REVEAL AL HACER SCROLL ===== */
+/* ===== 3. REVEAL ===== */
 .reveal{opacity:0;transform:translateY(var(--s5));transition:opacity 1.2s var(--ease),transform 1.2s var(--ease)}
 .reveal.in{opacity:1;transform:none}
 
@@ -63,6 +64,7 @@ h2{font-size:var(--fs-2xl);margin-bottom:var(--s7)}
 .hero h1{font-size:var(--fs-2xl);margin-bottom:var(--s4)}
 .hero h1 em{color:var(--accent-ink)}
 .hero p{font-size:var(--fs-l);color:var(--text-2);max-width:32ch;margin:0 auto var(--s7)}
+.hero p.eyebrow{font-size:var(--fs-xs);color:var(--accent-ink);margin:0 auto var(--s3)}
 .heart{position:absolute;bottom:-64px;color:var(--accent);opacity:0;animation:float linear infinite;pointer-events:none}
 @keyframes float{10%{opacity:.5}90%{opacity:.25}to{transform:translateY(-110vh) translateX(var(--sway));opacity:0}}
 
@@ -76,21 +78,48 @@ h2{font-size:var(--fs-2xl);margin-bottom:var(--s7)}
 .caret::after{content:"";display:inline-block;width:1px;height:1em;background:var(--accent-ink);margin-left:var(--s1);vertical-align:-2px;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 
-/* ===== 6. LÍNEA DEL TIEMPO ===== */
-.timeline{position:relative;padding-left:var(--s7);list-style:none;margin:0}
-.track,.fill{position:absolute;left:var(--s2);top:0;bottom:0;width:1px;background:var(--border-strong)}
-.fill{background:var(--accent-dark);width:2px;left:calc(var(--s2) - .5px);bottom:auto;height:0}
-.timeline li{position:relative;margin-bottom:var(--s8)}
-.timeline li::before{content:"";position:absolute;left:calc(-1 * var(--s7) + 1px);top:var(--s2);width:16px;height:16px;border-radius:50%;
-  background:var(--bg);border:2px solid var(--accent);transition:background .6s,transform .6s var(--ease)}
-.timeline li.in::before{background:var(--accent);transform:scale(1.15)}
-.timeline time{font-size:var(--fs-s);font-weight:600;color:var(--accent-ink);letter-spacing:.08em}
-.timeline h3{font-size:var(--fs-xl);margin:var(--s2) 0 var(--s3)}
-.timeline p{color:var(--text-2);margin-bottom:var(--s4)}
-.timeline .photo{transition:transform .8s var(--ease)}
-.timeline .photo:hover{transform:scale(1.02)}
+/* ===== 6. POLAROIDS ===== */
+.polaroids{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s6) var(--s4);list-style:none;margin:0;padding:0}
+.polaroid{background:#FBF8F3;padding:10px 10px 0;border-radius:3px;box-shadow:0 10px 30px rgba(0,0,0,.45);
+  transform:rotate(var(--r,0deg));transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
+.polaroid:hover{transform:rotate(0) scale(1.04);box-shadow:0 16px 40px rgba(0,0,0,.55);z-index:2}
+.polaroid .pic{aspect-ratio:1;background:linear-gradient(135deg,var(--accent-light),var(--bg-2));display:grid;place-items:center;color:var(--accent-ink);overflow:hidden}
+.polaroid .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.polaroid figcaption{font-family:"Caveat",cursive;font-weight:600;font-size:clamp(17px,3.6vw,23px);line-height:1.15;color:#2E2A38;
+  text-align:center;padding:var(--s3) var(--s1) var(--s4);min-height:4.2em;display:grid;place-items:center}
+.polaroid{margin:0}
+@media (min-width:768px){.polaroids{grid-template-columns:repeat(3,1fr);gap:var(--s7) var(--s5)}}
 
-/* ===== 7. CANCIÓN ===== */
+/* ===== 7. 100 RAZONES ===== */
+#razones{background:var(--bg-2)}
+.hearts-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s4);list-style:none;margin:0;padding:0}
+.hbtn{position:relative;display:block;width:100%;aspect-ratio:1/.92;border:0;background:none;padding:0;cursor:pointer;
+  transform:rotate(var(--r,0deg));transition:transform .5s var(--ease),filter .5s var(--ease);filter:drop-shadow(0 6px 14px rgba(0,0,0,.4))}
+.hbtn:hover{transform:rotate(0) scale(1.07)}
+.hbtn:active{transform:scale(.96)}
+.hbtn svg{position:absolute;inset:0;width:100%;height:100%;fill:var(--hc);display:block}
+.hbtn span{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:22% 17% 14%;
+  font-family:"Caveat",cursive;font-weight:600;font-size:clamp(17px,4.4vw,25px);line-height:1.1;color:var(--ht)}
+@media (min-width:768px){.hearts-grid{grid-template-columns:repeat(5,1fr);gap:var(--s5) var(--s4)}.hbtn span{font-size:clamp(16px,1.9vw,22px)}}
+
+dialog{border:1px solid var(--border-strong);background:var(--card);color:var(--text);border-radius:var(--radius);box-shadow:0 24px 80px rgba(0,0,0,.6);
+  padding:0;width:min(92vw,560px);max-height:86vh;max-height:86dvh;overflow:hidden}
+dialog[open]{display:flex;flex-direction:column;animation:pop .5s var(--ease)}
+dialog::backdrop{background:rgba(10,8,16,.72);backdrop-filter:blur(3px)}
+@keyframes pop{from{opacity:0;transform:translateY(var(--s4)) scale(.96)}}
+.dlg-head{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--s4);padding:var(--s5) var(--s5) var(--s4);border-bottom:1px solid var(--border)}
+.dlg-head h3{font-size:var(--fs-xl);color:var(--accent-ink)}
+.dlg-head small{display:block;color:var(--text-soft);font-size:var(--fs-s);font-family:"Manrope",sans-serif;margin-top:var(--s1)}
+.close{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--border-strong);background:transparent;color:var(--text);font-size:22px;line-height:1;cursor:pointer;transition:background .3s}
+.close:hover{background:var(--accent-light)}
+.reasons{list-style:none;margin:0;padding:var(--s4) var(--s5) var(--s6);overflow-y:auto;counter-reset:r var(--start,0)}
+.reasons li{counter-increment:r;display:grid;grid-template-columns:2.6em 1fr;gap:var(--s2);padding:var(--s3) 0;border-bottom:1px solid var(--border);
+  font-family:"Cormorant Garamond",serif;font-size:var(--fs-l);line-height:1.4;opacity:0;animation:rin .7s var(--ease) forwards;animation-delay:calc(var(--i) * .09s + .15s)}
+.reasons li:last-child{border-bottom:0}
+.reasons li::before{content:counter(r);font-family:"Manrope",sans-serif;font-weight:600;font-size:var(--fs-s);color:var(--accent-ink);padding-top:.35em}
+@keyframes rin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ===== 8. CANCIÓN ===== */
 #cancion{background:var(--bg-2)}
 .song{display:grid;gap:var(--s6);align-items:center}
 .cover{aspect-ratio:1;border-radius:var(--radius);display:grid;place-items:center;color:var(--inverse);
@@ -105,7 +134,7 @@ h2{font-size:var(--fs-2xl);margin-bottom:var(--s7)}
 @keyframes wave{to{height:32px}}
 @media (min-width:768px){.song{grid-template-columns:1fr 1.4fr}}
 
-/* ===== 8. SORPRESA ===== */
+/* ===== 9. SORPRESA ===== */
 #sorpresa{text-align:center;min-height:100vh;min-height:100dvh;display:grid;place-items:center}
 #sorpresa h2{margin-bottom:var(--s5)}
 .gift{display:none;margin-top:var(--s7);padding:var(--s7) var(--s5);transform:scale(.94);opacity:0;transition:all 1.4s var(--ease)}
@@ -122,14 +151,13 @@ footer{text-align:center;padding:var(--s7) var(--s5);color:var(--text-2);font-si
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition-duration:.01s!important}
-  .reveal{opacity:1;transform:none}.heart{display:none}
+  .reveal{opacity:1;transform:none}.heart{display:none}.reasons li{opacity:1}
 }
 </style>
 </head>
 <body>
-<!-- Sprite de iconos lineales (trazo fino) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="heart" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9-9.4C2 7.700 4.200 5 7.100 5c1.900 0 3.600 1 4.900 3 1.300-2 3-3 4.900-3C19.800 5 22 7.700 21 11.100c-1.500 4.800-9 9.400-9 9.400z"/></symbol>
+  <symbol id="heart" viewBox="0 0 24 24"><path d="M12 20.500s-7.500-4.600-9-9.400C2 7.700 4.200 5 7.100 5c1.900 0 3.600 1 4.900 3 1.300-2 3-3 4.900-3C19.800 5 22 7.700 21 11.100c-1.500 4.800-9 9.400-9 9.400z"/></symbol>
   <symbol id="play" viewBox="0 0 24 24"><path d="M8 5.500v13l11-6.500z"/></symbol>
   <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
   <symbol id="note" viewBox="0 0 24 24"><path d="M9 18V6l11-2v12"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="17.500" cy="16" r="2.500"/></symbol>
@@ -137,7 +165,7 @@ footer{text-align:center;padding:var(--s7) var(--s5);color:var(--text-2);font-si
 </svg>
 
 <main>
-  <!-- ===== PORTADA ===== -->
+  <!-- PORTADA -->
   <header class="hero" id="inicio">
     <div class="inner">
       <p class="eyebrow" data-k="eyebrow"></p>
@@ -147,7 +175,7 @@ footer{text-align:center;padding:var(--s7) var(--s5);color:var(--text-2);font-si
     </div>
   </header>
 
-  <!-- ===== CARTA ===== -->
+  <!-- CARTA -->
   <section id="carta">
     <div class="wrap">
       <div class="reveal"><p class="eyebrow">Una carta</p><h2>Lo que quiero decirte</h2></div>
@@ -155,15 +183,24 @@ footer{text-align:center;padding:var(--s7) var(--s5);color:var(--text-2);font-si
     </div>
   </section>
 
-  <!-- ===== LÍNEA DEL TIEMPO ===== -->
+  <!-- NUESTRA HISTORIA (polaroids) -->
   <section id="historia">
-    <div class="wrap">
+    <div class="wrap wide">
       <div class="reveal"><p class="eyebrow">Nuestra historia</p><h2>Cada momento contigo</h2></div>
-      <ol class="timeline" id="timeline"><span class="track"></span><span class="fill" id="fill"></span></ol>
+      <ul class="polaroids" id="polaroids"></ul>
     </div>
   </section>
 
-  <!-- ===== CANCIÓN ===== -->
+  <!-- 100 RAZONES -->
+  <section id="razones">
+    <div class="wrap wide">
+      <div class="reveal"><p class="eyebrow">100 razones</p><h2>Por las que te quiero</h2></div>
+      <p class="lead reveal">Toca un corazón y descubre diez razones.</p>
+      <ul class="hearts-grid" id="hearts"></ul>
+    </div>
+  </section>
+
+  <!-- CANCIÓN -->
   <section id="cancion">
     <div class="wrap">
       <div class="reveal"><p class="eyebrow">Nuestra canción</p><h2>La que suena cuando pienso en ti</h2></div>
@@ -181,7 +218,7 @@ footer{text-align:center;padding:var(--s7) var(--s5);color:var(--text-2);font-si
     </div>
   </section>
 
-  <!-- ===== SORPRESA ===== -->
+  <!-- SORPRESA -->
   <section id="sorpresa">
     <div class="wrap">
       <div class="reveal">
@@ -192,8 +229,7 @@ footer{text-align:center;padding:var(--s7) var(--s5);color:var(--text-2);font-si
       <div class="card gift" id="gift" role="region" aria-live="polite" aria-label="Mensaje sorpresa">
         <h3 data-k="giftTitle"></h3>
         <p class="msg" data-k="giftMsg"></p>
-        <!-- Sustituye por <img src="..." alt="..."> o <video src="..." controls></video> -->
-        <div class="photo" id="giftMedia"><svg class="ico" style="width:48px;height:48px" aria-label="Espacio para tu foto o vídeo"><use href="#heart"/></svg></div>
+        <div class="photo" id="giftMedia"></div>
       </div>
     </div>
   </section>
@@ -201,8 +237,18 @@ footer{text-align:center;padding:var(--s7) var(--s5);color:var(--text-2);font-si
 <footer data-k="footer"></footer>
 <canvas id="confetti" aria-hidden="true"></canvas>
 
+<!-- Ventana con las 10 razones -->
+<dialog id="dlg" aria-labelledby="dlgTitle">
+  <div class="dlg-head">
+    <div><h3 id="dlgTitle"></h3><small id="dlgRange"></small></div>
+    <button class="close" id="dlgClose" aria-label="Cerrar">&times;</button>
+  </div>
+  <ol class="reasons" id="reasons"></ol>
+</dialog>
+
 <script>
 /* ===== CONFIGURACIÓN: edita aquí todo el contenido ===== */
+/* Las fotos van en la carpeta "fotos", junto a este archivo. Si falta una, se muestra un corazón. */
 const CONFIG = {
   eyebrow: "Solo para ti",
   title: "Para <em>ti</em>, con todo mi cariño",
@@ -213,35 +259,96 @@ const CONFIG = {
     "Gracias por tu paciencia, tu risa y por ser mi lugar favorito.",
   ],
   sign: "Siempre tuyo/a, ✦ tu nombre",
-  events: [
-    { date: "Fecha 1", title: "Cuando nos conocimos", text: "Aquel día no sabía que empezaba lo mejor de mi vida.", img: "" },
-    { date: "Fecha 2", title: "Nuestra primera cita", text: "Los nervios, las risas y esa sensación de estar en casa.", img: "" },
-    { date: "Fecha 3", title: "Un viaje inolvidable", text: "Descubrir el mundo de tu mano.", img: "" },
+  photos: [
+    { caption: "El día que nos conocimos",    img: "fotos/01-conocimos.jpg" },
+    { caption: "Nuestro primer beso",         img: "fotos/02-primer-beso.jpg" },
+    { caption: "Nuestra primera cita",        img: "fotos/03-primera-cita.jpg" },
+    { caption: "Nuestra primera foto juntos", img: "fotos/04-primera-foto.jpg" },
+    { caption: "Nuestro recuerdo más bonito", img: "fotos/05-recuerdo.jpg" },
+    { caption: "Nuestro primer viaje juntos", img: "fotos/06-primer-viaje.jpg" },
   ],
   songName: "Nombre de la canción", songArtist: "Artista",
   songNote: "La escuchamos por primera vez juntos y desde entonces es nuestra.",
-  audioSrc: "",           /* URL de un .mp3 propio; si está vacío solo se animan las ondas */
+  audioSrc: "",           /* ej: "fotos/cancion.mp3"; si está vacío solo se animan las ondas */
   giftTitle: "Te quiero",
   giftMsg: "Gracias por existir. Esto es solo el principio de todo lo que quiero vivir contigo.",
+  giftImg: "fotos/07-sorpresa.jpg",
   footer: "Hecho con cariño ♡",
 };
+
+/* 10 títulos × 10 razones = 100 razones */
+const REASONS = [
+  { title: "Lo primero que me enamoró", items: [
+    "Porque tu sonrisa es mi debilidad.","Porque tu mirada me transmite paz.","Porque me encanta escuchar tu voz.",
+    "Porque haces que todo sea más bonito.","Porque tienes una forma única de hacerme feliz.","Porque eres lo primero que pienso al despertar.",
+    "Porque eres lo último que pienso antes de dormir.","Porque me encanta pasar tiempo contigo.","Porque hasta el silencio contigo es bonito.","Porque nunca me canso de mirarte."] },
+  { title: "Por cómo eres", items: [
+    "Porque tienes un corazón precioso.","Porque me encanta tu personalidad.","Porque eres diferente a todas las personas.",
+    "Porque sabes sacarme una sonrisa sin intentarlo.","Porque me gusta hasta tu lado más extraño.","Porque eres auténtica.",
+    "Porque admiro tu manera de ver la vida.","Porque tienes una luz especial.","Porque me encanta cómo te emocionas por las pequeñas cosas.","Porque no necesito que seas perfecta para amarte."] },
+  { title: "Por lo que me haces sentir", items: [
+    "Porque contigo me siento en casa.","Porque haces que mis días tengan sentido.","Porque me haces sentir la persona más afortunada.",
+    "Porque contigo el tiempo pasa demasiado rápido.","Porque me haces olvidar cualquier mal día.","Porque un abrazo tuyo puede arreglarlo todo.",
+    "Porque me das tranquilidad.","Porque me haces sentir querido.","Porque contigo puedo mostrar mi verdadero yo.","Porque me haces creer en el amor."] },
+  { title: "Por tus pequeños detalles", items: [
+    "Porque me encanta cómo me miras.","Porque adoro tus besos.","Porque me gustan tus abrazos.","Porque me encanta cuando te ríes.",
+    "Porque adoro tus mensajes inesperados.","Porque me encanta cuando me cuentas tu día.","Porque me gusta escuchar tus historias.",
+    "Porque adoro cuando me buscas.","Porque me encanta cuando hacemos tonterías.","Porque hasta tus manías me parecen bonitas."] },
+  { title: "Por nuestro futuro", items: [
+    "Porque quiero seguir creando recuerdos contigo.","Porque quiero conocer muchos lugares a tu lado.","Porque quiero celebrar muchos aniversarios contigo.",
+    "Porque quiero verte cumplir todos tus sueños.","Porque quiero seguir creciendo contigo.","Porque quiero que seas parte de mis planes.",
+    "Porque quiero vivir miles de aventuras contigo.","Porque todavía nos quedan muchos primeros momentos.",
+    "Porque no me imagino una historia más bonita que la nuestra.","Porque si volviera a empezar, volvería a elegirte."] },
+  { title: "Un poquito más especiales", items: [
+    "Porque llegaste a mi vida sin avisar y lo cambiaste todo.","Porque eres mi casualidad favorita.","Porque haces que cualquier lugar sea especial.",
+    "Porque contigo los días normales se convierten en recuerdos.","Porque me encanta presumir de ti.","Porque siempre encuentro una razón para pensarte.",
+    "Porque tu felicidad también es la mía.","Porque me encanta descubrir cosas nuevas de ti.","Porque incluso cuando estás lejos, te siento cerca.","Porque simplemente eres tú."] },
+  { title: "Cosas que me encantan de ti", items: [
+    "Porque me encanta la forma en la que pronuncias mi nombre.","Porque podría escucharte hablar durante horas.","Porque tus ojos cuentan historias sin decir nada.",
+    "Porque me encanta tu forma de caminar.","Porque tienes una sonrisa que reconocería entre mil.","Porque me encanta verte emocionada.",
+    "Porque haces que quiera ser mejor persona.","Porque tienes detalles que nadie más tiene.","Porque me encanta tu manera de expresarte.",
+    "Porque cada día encuentro algo nuevo que me enamora de ti."] },
+  { title: "Momentos que quiero repetir", items: [
+    "Porque quiero volver a vivir nuestro primer beso.","Porque repetiría mil veces nuestra primera cita.","Porque quiero más tardes de abrazos contigo.",
+    "Porque quiero volver a perder la noción del tiempo a tu lado.","Porque quiero más fotografías que nos recuerden lo felices que somos.",
+    "Porque quiero seguir compartiendo nuestras canciones.","Porque quiero más noches hablando de cualquier cosa.","Porque quiero más escapadas improvisadas contigo.",
+    "Porque quiero volver a mirarte como aquella primera vez.","Porque cada nuevo recuerdo contigo merece quedarse para siempre."] },
+  { title: "Cosas que quizás no te digo", items: [
+    "Porque me haces falta incluso después de despedirnos.","Porque a veces sonrío mirando nuestras fotografías.","Porque guardo pequeños detalles tuyos como grandes tesoros.",
+    "Porque me encanta cuando apareces en mis pensamientos sin avisar.","Porque hay canciones que ya no puedo escuchar sin pensar en ti.",
+    "Porque me gusta imaginar nuestras próximas aventuras.","Porque me haces ilusión incluso en los días más normales.","Porque siempre quiero contarte las cosas que me pasan.",
+    "Porque me encanta recibir una notificación tuya.","Porque tienes un espacio en mi corazón que nadie puede ocupar."] },
+  { title: "Para siempre", items: [
+    "Porque quiero estar en tus días buenos y también en los difíciles.","Porque quiero celebrar tus pequeños logros.","Porque quiero ser quien te anime cuando dudes de ti.",
+    "Porque quiero conocer cada versión de ti.","Porque quiero seguir aprendiendo a quererte mejor.","Porque quiero construir recuerdos que algún día contemos sonriendo.",
+    "Porque quiero compartir contigo hasta las cosas más sencillas.","Porque quiero seguir descubriendo el mundo de tu mano.",
+    "Porque nuestra historia todavía tiene muchísimo por contar.","Porque entre todas las personas del mundo, mi corazón encontró el camino hasta ti."] },
+];
 
 /* ===== UTILIDADES ===== */
 const $ = (s, r = document) => r.querySelector(s);
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const heartSVG = '<svg class="ico" width="100%" height="100%" aria-hidden="true"><use href="#heart"/></svg>';
+const placeholder = '<svg class="ico" style="width:48px;height:48px" aria-label="Espacio para foto"><use href="#heart"/></svg>';
+const HEART_PATH = "M12 21.500S3 16 1.600 10.300C.900 6.800 3.200 3.500 6.700 3.500c2.100 0 3.900 1.100 5.300 3.300 1.400-2.200 3.200-3.300 5.300-3.300 3.500 0 5.800 3.300 5.100 6.800C21 16 12 21.500 12 21.500z";
 
-/* Observer reutilizable: añade .in cuando el elemento entra en pantalla */
 function onView(el, cb, threshold = .3) {
   const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); cb(el); } }, { threshold });
   io.observe(el);
 }
+/* Pone la foto; si el archivo no existe, deja el corazón */
+function setPhoto(box, src, alt) {
+  box.innerHTML = placeholder;
+  if (!src) return;
+  const img = new Image();
+  img.alt = alt;
+  img.onload = () => { box.innerHTML = ""; box.append(img); };
+  img.src = src;
+}
 
 /* ===== COMPONENTES ===== */
-/* Texto de CONFIG en los marcadores data-k */
 document.querySelectorAll("[data-k]").forEach(el => el.innerHTML = CONFIG[el.dataset.k]);
 
-/* Corazones flotantes de la portada */
 (function hearts() {
   const hero = $(".hero");
   for (let i = 0; i < 14; i++) {
@@ -254,7 +361,6 @@ document.querySelectorAll("[data-k]").forEach(el => el.innerHTML = CONFIG[el.dat
   }
 })();
 
-/* Carta con efecto de escritura */
 (function letter() {
   const box = $("#letter");
   box.innerHTML = CONFIG.letter.map(t => `<p><span class="sr">${t}</span><span aria-hidden="true"></span></p>`).join("") +
@@ -274,26 +380,49 @@ document.querySelectorAll("[data-k]").forEach(el => el.innerHTML = CONFIG[el.dat
   }, .2);
 })();
 
-/* Línea del tiempo: eventos + línea que se dibuja con el scroll */
-(function timeline() {
-  const ol = $("#timeline");
-  CONFIG.events.forEach(ev => {
+/* Polaroids con su frase debajo */
+(function polaroids() {
+  const ul = $("#polaroids"), tilts = [-3, 2, -1.5, 3, -2.5, 1.5];
+  CONFIG.photos.forEach((p, i) => {
     const li = document.createElement("li");
     li.className = "reveal";
-    li.innerHTML = `<time>${ev.date}</time><h3>${ev.title}</h3><p>${ev.text}</p>
-      <div class="photo">${ev.img ? `<img src="${ev.img}" alt="${ev.title}">` : `<svg class="ico" style="width:48px;height:48px" aria-label="Espacio para foto"><use href="#heart"/></svg>`}</div>`;
-    ol.append(li);
+    li.innerHTML = `<figure class="polaroid" style="--r:${tilts[i % tilts.length]}deg"><div class="pic"></div><figcaption>${p.caption}</figcaption></figure>`;
+    ul.append(li);
+    setPhoto($(".pic", li), p.img, p.caption);
   });
-  const fill = $("#fill");
-  const draw = () => {
-    const r = ol.getBoundingClientRect(), vh = innerHeight;
-    const p = Math.min(1, Math.max(0, (vh * .6 - r.top) / r.height));
-    fill.style.height = p * 100 + "%";
-  };
-  addEventListener("scroll", draw, { passive: true }); addEventListener("resize", draw); draw();
 })();
 
-/* Canción: ondas y reproducción */
+/* Corazones → ventana con 10 razones */
+(function reasons() {
+  const grid = $("#hearts"), dlg = $("#dlg"), list = $("#reasons");
+  const fills = [["#FFF59D","#E65100"],["#80DEEA","#1B5E70"],["#F8BBD0","#B71C1C"],["#9FA8DA","#B71C1C"],["#FFE0B2","#C62828"],
+                 ["#A5F3D0","#1B5E20"],["#F48FB1","#6A1B4D"],["#CE93D8","#311B92"],["#FFF176","#1B5E20"],["#90CAF9","#0D2B6B"]];
+  const tilts = [-4, 3, -2, 4, -3, 2, -4, 3, -2, 4];
+  let lastBtn = null;
+  REASONS.forEach((g, i) => {
+    const li = document.createElement("li");
+    li.className = "reveal";
+    li.style.transitionDelay = (i % 5) * .08 + "s";
+    li.innerHTML = `<button class="hbtn" style="--hc:${fills[i][0]};--ht:${fills[i][1]};--r:${tilts[i]}deg" aria-label="${g.title}: ver razones ${i*10+1} a ${i*10+10}">
+      <svg viewBox="0 1 24 22" preserveAspectRatio="none" aria-hidden="true"><path d="${HEART_PATH}"/></svg><span>${g.title}</span></button>`;
+    $("button", li).onclick = e => open(i, e.currentTarget);
+    grid.append(li);
+  });
+  function open(i, btn) {
+    lastBtn = btn;
+    const g = REASONS[i];
+    $("#dlgTitle").textContent = g.title;
+    $("#dlgRange").textContent = `Razones ${i * 10 + 1} a ${i * 10 + 10}`;
+    list.style.setProperty("--start", i * 10);
+    list.innerHTML = g.items.map((t, k) => `<li style="--i:${k}">${t}</li>`).join("");
+    list.scrollTop = 0;
+    dlg.showModal();
+  }
+  $("#dlgClose").onclick = () => dlg.close();
+  dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener("close", () => lastBtn && lastBtn.focus());
+})();
+
 (function song() {
   const card = $("#song"), btn = $("#play"), audio = $("#audio"), label = $("span", btn), use = $("use", btn);
   $(".waves", card).innerHTML = Array.from({ length: 16 }, (_, i) => `<i style="--i:${i}"></i>`).join("");
@@ -308,10 +437,10 @@ document.querySelectorAll("[data-k]").forEach(el => el.innerHTML = CONFIG[el.dat
   audio.onended = () => set(false);
 })();
 
-/* Sorpresa: apertura + confeti */
 (function surprise() {
   const btn = $("#open"), gift = $("#gift"), cv = $("#confetti"), ctx = cv.getContext("2d");
   const colors = ["#A78BFA", "#DDD6FE", "#7C3AED", "#E9B8FF", "#B8E3C0"];
+  setPhoto($("#giftMedia"), CONFIG.giftImg, "Nuestra sorpresa");
   function confetti() {
     cv.width = innerWidth; cv.height = innerHeight;
     const ps = Array.from({ length: 140 }, () => ({ x: innerWidth / 2, y: innerHeight * .6, vx: (Math.random() - .5) * 14,
@@ -333,7 +462,6 @@ document.querySelectorAll("[data-k]").forEach(el => el.innerHTML = CONFIG[el.dat
   };
 })();
 
-/* Scroll reveal general */
 document.querySelectorAll(".reveal").forEach(el => onView(el, e => e.classList.add("in"), .15));
 </script>
 </body>
