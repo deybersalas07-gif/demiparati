@@ -488,7 +488,7 @@ footer{text-align:center;padding:var(--s7) var(--s5);color:var(--text-2);font-si
   <section id="cartitas" class="gated">
     <div class="wrap wide">
       <div class="reveal"><p class="eyebrow">Para cuando lo necesites</p><h2>Ábrela cuando…</h2></div>
-      <p class="lead reveal" id="ocount">Hay una carta para cada momento. Ábrelas todas.</p>
+      <p class="lead reveal" id="ocount">Hay una carta para cada momento. Abre la que quieras.</p>
       <div class="envs" id="envs"></div>
       <div class="next-wrap"><button class="next" id="next-cartitas" data-to="capsula" aria-label="Continuar" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
     </div>
@@ -518,7 +518,36 @@ footer{text-align:center;padding:var(--s7) var(--s5);color:var(--text-2);font-si
         <button class="btn" type="submit"><span>Pedir deseo</span></button>
       </form>
       <p class="reply" id="wishReply" hidden></p>
-      <div class="next-wrap"><button class="next" id="next-deseo" data-to="cancion" aria-label="Continuar" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
+      <div class="next-wrap"><button class="next" id="next-deseo" data-to="secreto" aria-label="Continuar" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
+    </div>
+  </section>
+
+  <!-- MENSAJE SECRETO -->
+  <section id="secreto" class="gated">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="eyebrow">Una última pregunta</p>
+        <h2 class="q">¿Quieres seguir escribiendo esta historia conmigo?</h2>
+      </div>
+      <div class="answers reveal"><button class="btn yes"><span>Sí</span></button><button class="btn yes"><span>Sí</span></button></div>
+      <p class="reply" id="reply" hidden></p>
+      <div class="next-wrap"><button class="next" id="next-secreto" data-to="playlist" aria-label="Continuar" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
+    </div>
+  </section>
+
+  <!-- PLAYLIST -->
+  <section id="playlist" class="gated">
+    <div class="wrap">
+      <div class="reveal"><p class="eyebrow">Para mí</p><h2>Escribe una canción que me quieras dedicar</h2></div>
+      <p class="lead reveal" id="plcount">Una sola, la que te recuerde a mí.</p>
+      <ol class="pl card reveal" id="pl">
+      </ol>
+      <div class="plbtns reveal">
+        <button class="btn secondary" id="plCopy" type="button"><span>Copiar</span></button>
+        <button class="btn secondary" id="plSave" type="button"><span>Guardar</span></button>
+        <a class="btn" id="plWa" target="_blank" rel="noopener"><span>Enviármela por WhatsApp</span></a>
+      </div>
+      <div class="next-wrap"><button class="next" id="next-playlist" data-to="cancion" aria-label="Continuar" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
     </div>
   </section>
 
@@ -536,36 +565,6 @@ footer{text-align:center;padding:var(--s7) var(--s5);color:var(--text-2);font-si
         <label class="mvol"><span>Volumen</span><input type="range" class="mvolr" min="0" max="100" value="60"></label>
         <p class="merr" hidden></p>
       </div>
-      <div class="next-wrap"><button class="next" id="next-cancion" data-to="playlist" aria-label="Continuar" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
-    </div>
-  </section>
-
-    <!-- PLAYLIST -->
-  <section id="playlist" class="gated">
-    <div class="wrap">
-      <div class="reveal"><p class="eyebrow">Mi música</p><h2>Canciones que me representan</h2></div>
-      <p class="lead reveal" id="plcount">Escribe las canciones que te recuerdan a mí. Hay 5 huecos.</p>
-      <ol class="pl card reveal" id="pl">
-        <li class="fixed"><span class="n">1</span><span class="song">Bruno Mars - Just The Way You Are</span><span class="tag">nuestra</span></li>
-      </ol>
-      <div class="plbtns reveal">
-        <button class="btn secondary" id="plCopy" type="button"><span>Copiar mi lista</span></button>
-        <button class="btn secondary" id="plSave" type="button"><span>Guardar mi lista</span></button>
-        <a class="btn" id="plWa" target="_blank" rel="noopener"><span>Enviármela por WhatsApp</span></a>
-      </div>
-      <div class="next-wrap"><button class="next" id="next-playlist" data-to="secreto" aria-label="Continuar" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
-    </div>
-  </section>
-
-  <!-- MENSAJE SECRETO -->
-  <section id="secreto" class="gated">
-    <div class="wrap">
-      <div class="reveal">
-        <p class="eyebrow">Una última pregunta</p>
-        <h2 class="q">¿Quieres seguir escribiendo esta historia conmigo?</h2>
-      </div>
-      <div class="answers reveal"><button class="btn yes"><span>Sí</span></button><button class="btn yes"><span>Sí</span></button></div>
-      <p class="reply" id="reply" hidden></p>
     </div>
   </section>
 
@@ -1050,7 +1049,7 @@ function startMascot() {
   };
   btns.forEach(b => b.onclick = () => {
     btns.forEach(x => x.disabled = true);
-    reply.textContent = `Sabía que dirías que sí. Te quiero, miamor ♥`; reply.hidden = false;
+    reply.textContent = `Sabía que dirías que sí. Te quiero, miamor ♥`; reply.hidden = false; showNext("secreto");
     shareBar(reply, `¿Quieres seguir escribiendo esta historia conmigo?\n${CONFIG.to}: ¡Sí! ♥`, "mi-respuesta.txt");
     sfx.yes(); burst();
   });
@@ -1061,7 +1060,7 @@ const bgAudio = new Audio();
 bgAudio.loop = true; bgAudio.volume = .6; bgAudio.preload = "none";
 /* La flecha de la canción sale 15 segundos después de darle a play */
 let songArmed = false;
-function songStarted() { if (songArmed) return; songArmed = true; setTimeout(() => showNext("cancion"), 15000); }
+function songStarted() { songArmed = true; }   /* la canción es el último apartado: ya no hay flecha */
 (function bgMusic() {
   const dlg = $("#music"), btn = $("#musicBtn"), mini = $("#bgmini");
   const panels = [...document.querySelectorAll(".mpanel")];
@@ -1228,7 +1227,7 @@ function burstHearts(n = 40) {
       $("#ltT").textContent = "Ábrela cuando " + L.when; $("#ltMsg").textContent = L.msg;
       reply.value = store.get("ltr" + i); upd();
       b.classList.add("opened"); opened.add(i);
-      cnt.textContent = opened.size < CONFIG.letters.length ? `Has abierto ${opened.size} de ${CONFIG.letters.length} cartas.` : "Las has abierto todas. Ya puedes continuar.";
+      cnt.textContent = opened.size < CONFIG.letters.length ? `Has abierto ${opened.size} de ${CONFIG.letters.length} cartas.` : "Las has abierto todas.";
       dlg.showModal();
     };
     box.append(b);
@@ -1238,7 +1237,7 @@ function burstHearts(n = 40) {
   $("#ltSave").onclick = () => { saveText("respuesta-abrela-cuando-" + CONFIG.letters[cur].when.normalize("NFD").replace(/[^\w\s]/g, "").trim().replace(/\s+/g, "-") + ".txt", `Ábrela cuando ${CONFIG.letters[cur].when}\n\n${reply.value}`); const s = $("#ltSave span"); s.textContent = "¡Guardado!"; setTimeout(() => s.textContent = "Guardar", 1800); };
   $("#ltClose").onclick = () => dlg.close();
   dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
-  dlg.addEventListener("close", () => { if (opened.size === CONFIG.letters.length) showNext("cartitas"); });
+  dlg.addEventListener("close", () => { if (opened.size >= 1) showNext("cartitas"); });
 })();
 
 /* ===== Cápsula del tiempo ===== */
@@ -1265,26 +1264,23 @@ function burstHearts(n = 40) {
 
 /* ===== Playlist: canciones que me representan ===== */
 (function playlist() {
-  const ol = $("#pl"), wa = $("#plWa"), cnt = $("#plcount"), N = 5;
+  const ol = $("#pl"), wa = $("#plWa"), cnt = $("#plcount");
   let saved = []; try { saved = JSON.parse(store.get("pl") || "[]"); } catch (e) {}
-  for (let i = 0; i < N; i++) {
-    const li = document.createElement("li");
-    li.innerHTML = `<span class="n">${i + 2}</span><input type="text" maxlength="80" placeholder="Canción - Artista" aria-label="Canción ${i + 2}">`;
-    $("input", li).value = saved[i] || ""; ol.append(li);
-  }
-  const vals = () => [...ol.querySelectorAll("input")].map(x => x.value.trim());
-  const text = () => "\u266A Canciones que me representan:\n" + vals().filter(Boolean).map(v => "• " + v).join("\n");
+  const li = document.createElement("li");
+  li.innerHTML = `<input type="text" maxlength="90" placeholder="Canción - Artista" aria-label="Canción que me quieres dedicar" style="grid-column:1/-1">`;
+  const inp = $("input", li); inp.value = saved[0] || ""; ol.append(li);
+  const text = () => `\u266A La canción que me quiere dedicar ${CONFIG.to}:\n${inp.value.trim()}`;
   const update = () => {
-    const v = vals(); store.set("pl", JSON.stringify(v));
-    const n = v.filter(Boolean).length; wa.href = waLink(text());
-    cnt.textContent = n ? `Llevas ${n} ${n === 1 ? "canción" : "canciones"}. Puedes añadir hasta ${N}.` : `Escribe las canciones que te recuerdan a mí. Hay ${N} huecos.`;
-    if (n >= 1) showNext("playlist");
+    const v = inp.value.trim(); store.set("pl", JSON.stringify([v]));
+    wa.href = waLink(text());
+    cnt.textContent = v ? "Qué bonita elección \u2665" : "Una sola, la que te recuerde a mí.";
+    if (v) showNext("playlist");
   };
-  ol.addEventListener("input", update); update();
-  $("#plSave").onclick = () => { saveText("canciones-que-me-representan.txt", text()); const s = $("#plSave span"); s.textContent = "¡Guardada!"; setTimeout(() => s.textContent = "Guardar mi lista", 1800); };
+  inp.addEventListener("input", update); update();
+  $("#plSave").onclick = () => { saveText("cancion-que-me-dedica.txt", text()); const s = $("#plSave span"); s.textContent = "¡Guardada!"; setTimeout(() => s.textContent = "Guardar", 1800); };
   $("#plCopy").onclick = async () => {
     const ok = await copyText(text()), sp = $("#plCopy span");
-    sp.textContent = ok ? "¡Copiada!" : "No se pudo copiar"; setTimeout(() => sp.textContent = "Copiar mi lista", 1800);
+    sp.textContent = ok ? "¡Copiada!" : "No se pudo copiar"; setTimeout(() => sp.textContent = "Copiar", 1800);
   };
 })();
 
@@ -1345,8 +1341,7 @@ function showNext(id) { const b = $("#next-" + id); if (b) b.hidden = false; }
 function unlock(id) {
   const sec = $("#" + id);
   sec.classList.remove("gated");
-  if (id === "secreto") { $("footer").classList.remove("gated"); store.set("seen", "1"); }
-  if (id === "cancion") setTimeout(() => showNext("cancion"), 45000);   /* por si no llega a darle a play */
+  if (id === "cancion") { $("footer").classList.remove("gated"); store.set("seen", "1"); }
   addDogs(sec);
   requestAnimationFrame(() => requestAnimationFrame(() => sec.scrollIntoView({ behavior: reduce ? "auto" : "smooth" })));
 }
